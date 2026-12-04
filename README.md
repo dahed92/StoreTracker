@@ -6,7 +6,7 @@ L'application vit dans `src/`. Les dossiers `Exercice_*` sont des exercices sép
 
 ## Installation
 
-Prérequis : Node.js 22+, npm, et l'application Expo Go sur un téléphone, ou un simulateur iOS / émulateur Android.
+Prérequis : Node.js 22+, npm, et la dernière version d'Expo Go sur un téléphone, ou un simulateur iOS / émulateur Android.
 
 ```bash
 npm install
@@ -30,14 +30,15 @@ Le web est une application cliente (`output: "single"`), sans rendu serveur : le
 
 ## Variables d'environnement
 
-Copier `.env.example` vers `.env`. Toutes les variables sont optionnelles.
+Copier `.env.example` vers `.env`. Toutes les variables sont optionnelles. Celles préfixées par `EXPO_PUBLIC_` sont lues dans le bundle JavaScript.
 
-| Variable                          | Où elle est lue                 | Rôle                                                                                                                                                                                       |
-| --------------------------------- | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `EXPO_PUBLIC_STORES_PAGE_SIZE`    | bundle JS                       | Nombre de magasins par page. Défaut : `12`.                                                                                                                                                |
-| `EXPO_PUBLIC_STORES_API_DELAY_MS` | bundle JS                       | Délai du catalogue local, en ms. Défaut : `350`. Ignoré si une API distante est configurée.                                                                                                |
-| `EXPO_PUBLIC_STORES_API_URL`      | bundle JS                       | Si vide, l'app utilise le catalogue local (60 magasins). Sinon, `GET {url}?q=&page=&pageSize=` renvoie `{ items, page, pageSize, total, hasMore }` et `GET {url}/{id}` renvoie un magasin. |
-| `GOOGLE_MAPS_API_KEY`             | `app.config.ts`, au build natif | Clé Google Maps pour un binaire hors Expo Go. Ne pas la préfixer par `EXPO_PUBLIC_` : elle ne doit pas être embarquée dans le JavaScript.                                                  |
+`EXPO_PUBLIC_STORES_PAGE_SIZE` fixe le nombre de magasins par page. Défaut : `12`.
+
+`EXPO_PUBLIC_STORES_API_DELAY_MS` fixe le délai du catalogue local, en millisecondes. Défaut : `350`. Ce délai est ignoré si une API distante est configurée.
+
+`EXPO_PUBLIC_STORES_API_URL` reste vide pour le catalogue local (60 magasins). Renseignée, `GET {url}?q=&page=&pageSize=` doit renvoyer `{ items, page, pageSize, total, hasMore }` et `GET {url}/{id}` un magasin.
+
+`GOOGLE_MAPS_API_KEY` est lue par `app.config.ts` au build natif. C'est la clé Google Maps d'un binaire hors Expo Go. Ne pas la préfixer par `EXPO_PUBLIC_` : elle ne doit pas être embarquée dans le JavaScript.
 
 `.env` est ignoré par git. `.env.example` documente les clés sans secret.
 
